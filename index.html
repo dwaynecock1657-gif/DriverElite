@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DriveElite — преміальний автосалон у Луцьку. Понад 200 перевірених автомобілів. Тест-драйв безкоштовно.">
+  <title>DriveElite — Автосалон преміальних автомобілів</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="logo">Drive<span>Elite</span></div>
+    <ul class="nav-links">
+      <li><a href="#catalog">Каталог</a></li>
+      <li><a href="#why">Про нас</a></li>
+      <li><a href="#testdrive">Тест-драйв</a></li>
+      <li><a href="#contacts">Контакти</a></li>
+    </ul>
+    <button class="nav-cta" onclick="scrollToSection('testdrive')">Записатись</button>
+    <button class="burger" id="burger" onclick="toggleMenu()" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <ul>
+      <li><a href="#catalog" onclick="toggleMenu()">Каталог</a></li>
+      <li><a href="#why" onclick="toggleMenu()">Про нас</a></li>
+      <li><a href="#testdrive" onclick="toggleMenu()">Тест-драйв</a></li>
+      <li><a href="#contacts" onclick="toggleMenu()">Контакти</a></li>
+    </ul>
+  </div>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-tag">Преміум автосалон • Луцьк</div>
+        <h1 class="hero-title">Знайди<br>свій <em>ідеал</em></h1>
+        <p class="hero-sub">Понад 200 перевірених автомобілів від надійних постачальників. Прозорі угоди, гарантія якості, тест-драйв для кожного авто.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="scrollToSection('catalog')">Переглянути каталог</button>
+          <button class="btn-ghost" onclick="scrollToSection('testdrive')">Тест-драйв</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num">200+</div>
+            <div class="stat-label">Автомобілів</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">8+</div>
+            <div class="stat-label">Років досвіду</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">1400+</div>
+            <div class="stat-label">Задоволених клієнтів</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-car-img">
+        <img src="Cristiano Ronaldo's Bugatti Chiron.jpg" alt="DriveElite Premium Bugatti">
+      </div>
+    </div>
+  </section>
+
+  <section class="filter-section">
+    <div class="filter-label">Підібрати автомобіль</div>
+    <div class="filters">
+      <div class="filter-group">
+        <label for="f-brand">Марка</label>
+        <select id="f-brand" onchange="applyFilters()">
+          <option value="">Всі марки</option>
+          <option>BMW</option>
+          <option>Mercedes-Benz</option>
+          <option>Toyota</option>
+          <option>Volkswagen</option>
+          <option>Audi</option>
+          <option>Skoda</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="f-year">Рік від</label>
+        <select id="f-year" onchange="applyFilters()">
+          <option value="">Будь-який</option>
+          <option value="2024">2024</option>
+          <option value="2022">2022+</option>
+          <option value="2020">2020+</option>
+          <option value="2018">2018+</option>
+          <option value="2016">2016+</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="f-price">Бюджет (до)</label>
+        <select id="f-price" onchange="applyFilters()">
+          <option value="">Без обмежень</option>
+          <option value="20000">$20 000</option>
+          <option value="35000">$35 000</option>
+          <option value="55000">$55 000</option>
+          <option value="80000">$80 000</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="f-fuel">Тип палива</label>
+        <select id="f-fuel" onchange="applyFilters()">
+          <option value="">Всі типи</option>
+          <option>Бензин</option>
+          <option>Дизель</option>
+          <option>Гібрид</option>
+          <option>Електро</option>
+        </select>
+      </div>
+      <div class="filter-meta">
+        <div class="filter-count"><span id="count">12</span> авто</div>
+        <button class="filter-reset" onclick="resetFilters()">Скинути</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="catalog">
+    <div class="section-header">
+      <h2 class="section-title">Наш <span>каталог</span></h2>
+    </div>
+    <div class="cars-grid" id="cars-grid">
+      </div>
+  </section>
+
+  <section id="why" class="why-section">
+    <h2 class="section-title">Чому <span>DriveElite</span></h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon">🛡️</div>
+        <div class="why-num">100%</div>
+        <div class="why-title">Перевірена історія</div>
+        <div class="why-desc">Кожне авто проходить юридичну та технічну перевірку. Повна інформація про попередніх власників та ДТП.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🔧</div>
+        <div class="why-num">12міс</div>
+        <div class="why-title">Гарантія якості</div>
+        <div class="why-desc">Надаємо гарантію на всі автомобілі з підтримкою від нашого власного технічного центру.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">💳</div>
+        <div class="why-num">0%</div>
+        <div class="why-title">Фінансування</div>
+        <div class="why-desc">Співпрацюємо з провідними банками України. Розстрочка та автокредит без першого внеску.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🚘</div>
+        <div class="why-num">24/7</div>
+        <div class="why-title">Підтримка клієнтів</div>
+        <div class="why-desc">Наша команда на зв'язку цілодобово. Відповідаємо протягом 15 хвилин у будь-який час.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testdrive" class="testdrive-section">
+    <div class="td-left">
+      <div class="td-tag">Безкоштовно</div>
+      <h2 class="td-title">Запишись на<br>тест-драйв</h2>
+      <p class="td-sub">Відчуй автомобіль своєї мрії на дорозі до того, як прийняти рішення. Тест-драйв тривалістю до 30 хвилин — безкоштовно для кожного клієнта.</p>
+    </div>
+    <div class="td-right">
+      <div class="td-form" id="td-form">
+        <div class="td-row">
+          <input class="td-input" type="text" placeholder="Ваше ім'я" id="td-name" autocomplete="given-name">
+          <input class="td-input" type="tel" placeholder="Телефон" id="td-phone" autocomplete="tel">
+        </div>
+        <select class="td-input" id="td-car">
+          <option value="">Оберіть автомобіль</option>
+          <option>BMW 5 Series 2023</option>
+          <option>Mercedes-Benz E-Class 2023</option>
+          <option>Toyota Camry 2024</option>
+          <option>Volkswagen Passat 2022</option>
+          <option>Audi A6 2023</option>
+          <option>Skoda Octavia 2022</option>
+          <option>BMW 3 Series 2022</option>
+          <option>Mercedes-Benz C-Class 2024</option>
+          <option>Toyota RAV4 2023</option>
+          <option>Volkswagen Arteon 2023</option>
+          <option>Audi Q5 2022</option>
+          <option>Skoda Superb 2023</option>
+        </select>
+        <div class="td-row">
+          <input class="td-input" type="date" id="td-date">
+          <select class="td-input" id="td-time">
+            <option value="">Час</option>
+            <option>09:00</option>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>13:00</option>
+            <option>14:00</option>
+            <option>15:00</option>
+            <option>16:00</option>
+          </select>
+        </div>
+        <button class="td-submit" id="td-submit" onclick="submitForm()">Записатись на тест-драйв</button>
+        <div class="success-msg" id="success-msg">
+          ✓ Заявку прийнято! Наш менеджер зв'яжеться з вами протягом 15 хвилин для підтвердження.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contacts">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Drive<span>Elite</span></div>
+        <p class="footer-tagline">Преміальний автосалон у Луцьку. Знаходимо автомобіль вашої мрії з 2016 року.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Каталог</h4>
+          <ul>
+            <li><a href="#catalog">Нові автомобілі</a></li>
+            <li><a href="#catalog">Вживані авто</a></li>
+            <li><a href="#testdrive">Автокредит</a></li>
+            <li><a href="#testdrive">Trade-In</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Сервіс</h4>
+          <ul>
+            <li><a href="#testdrive">Тест-драйв</a></li>
+            <li><a href="#why">Техцентр</a></li>
+            <li><a href="#testdrive">Оцінка авто</a></li>
+            <li><a href="#testdrive">Страхування</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Контакти</h4>
+          <ul>
+            <li><a href="#">📍 Луцьк, вул. Ковельська 12</a></li>
+            <li><a href="tel:+380501234567">📞 +38 (050) 123-45-67</a></li>
+            <li><a href="mailto:info@driveelite.ua">✉️ info@driveelite.ua</a></li>
+            <li><a href="#">⏰ Пн–Сб 9:00–20:00</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 DriveElite. Всі права захищені.</span>
+      <div class="footer-socials">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">Telegram</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-el">
+    <div class="modal-box" id="modal-box">
+      <button class="modal-close" onclick="closeModal()" aria-label="Закрити">✕</button>
+      <div class="modal-img" id="m-img" aria-hidden="true"></div>
+      <div class="modal-body">
+        <div class="modal-brand" id="m-brand"></div>
+        <div class="modal-title" id="modal-title-el"></div>
+        <div class="modal-specs" id="m-specs"></div>
+        <div class="modal-desc" id="m-desc"></div>
+        <div class="modal-price-row">
+          <div>
+            <div class="price-label">Ціна</div>
+            <div class="modal-price" id="m-price"></div>
+          </div>
+          <div style="text-align:right">
+            <div class="price-label">або кредит від</div>
+            <div class="modal-credit" id="m-credit"></div>
+          </div>
+        </div>
+        <button class="modal-cta" onclick="bookFromModal()">Записатись на тест-драйв</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
